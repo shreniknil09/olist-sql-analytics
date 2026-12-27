@@ -1,0 +1,38 @@
+check_area,check_name,metric_value,status
+row_counts,raw.customers,99441,INFO
+row_counts,raw.geolocation,1000163,INFO
+row_counts,raw.orders,99441,INFO
+row_counts,raw.order_items,112650,INFO
+row_counts,raw.order_payments,103886,INFO
+row_counts,raw.order_reviews,99224,INFO
+row_counts,raw.products,32951,INFO
+row_counts,raw.sellers,3095,INFO
+row_counts,raw.category_translation,71,INFO
+row_counts,raw.mql,8000,INFO
+row_counts,raw.closed_deals,842,INFO
+keys_and_dups,orders: duplicate order_id rows,0,PASS
+keys_and_dups,customers: duplicate customer_id rows,0,PASS
+keys_and_dups,customers: unique buyers (customer_unique_id),96096,INFO
+keys_and_dups,"order_items: duplicate (order_id, order_item_id)",0,PASS
+keys_and_dups,order_reviews: duplicate review_id rows,814,WARN
+keys_and_dups,order_reviews: extra rows (>1 review per order),551,WARN
+keys_and_dups,category_translation: duplicate pt category keys,0,PASS
+keys_and_dups,mql: duplicate mql_id rows,0,PASS
+keys_and_dups,closed_deals: duplicate seller_id rows,0,PASS
+fanout_traps,orders with >1 item row,9803,INFO
+fanout_traps,orders with >1 distinct seller,1278,INFO
+fanout_traps,orders with >1 payment row,2961,INFO
+fanout_traps,naive items x payments extra fan-out rows,4951,WARN
+anomalies,delivered orders missing delivery timestamp,8,WARN
+anomalies,delivered orders delivered before purchase,0,PASS
+anomalies,products missing English category translation,13,WARN
+anomalies,products with NULL/blank category,610,WARN
+anomalies,order_items with price <= 0 or freight < 0,0,PASS
+anomalies,orders where |payments - items| > 1.00 BRL,249,INFO
+funnel_bridge,orders purchase date range,2016-09-04 to 2018-10-17,INFO
+funnel_bridge,mql first_contact_date range,2017-06-14 to 2018-05-31,INFO
+funnel_bridge,closed_deals won_date range,2017-12-05 to 2018-11-14,INFO
+funnel_bridge,closed_deals matching mql (mql_id),842,INFO
+funnel_bridge,closed_deals sellers present in raw.sellers,380,INFO
+funnel_bridge,closed_deals sellers with >=1 order item,380,INFO
+funnel_bridge,closed_deals sellers with >=1 delivered order,376,INFO

@@ -1,0 +1,8 @@
+delivery_delay_bucket,delivered_orders,order_share_pct,reviewed_orders,avg_actual_days,avg_review_score,pct_1_star,pct_5_star
+Early (>3 days),83901,86.97,83458,10.6,4.30,6.51,62.85
+Early (1-3 days),4743,4.92,4705,15.9,4.13,7.95,55.07
+On Time (0 days),1292,1.34,1280,19.2,4.03,8.52,50.63
+Late (1-3 days),1870,1.94,1852,23.3,3.29,25.11,33.15
+Late (4-7 days),1802,1.87,1748,28.2,2.10,58.58,14.07
+Late (8-14 days),1478,1.53,1446,35.0,1.67,70.61,6.85
+Late (15+ days),1384,1.43,1335,54.6,1.72,68.99,7.19

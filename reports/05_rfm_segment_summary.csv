@@ -1,0 +1,8 @@
+rfm_segment,buyers,buyer_share_pct,total_revenue_brl,revenue_share_pct,avg_recency_days,avg_frequency,avg_monetary_brl,buyers_with_late_order_pct,avg_review_score
+Recent High-Value (One-Time),14413,15.44,4353452.11,28.23,91.9,1.00,302.05,6.72,4.13
+At-Risk High-Value (One-Time),13782,14.76,4241493.71,27.51,394.3,1.00,307.76,6.29,4.12
+Needs Attention (One-Time),18064,19.35,2735830.98,17.74,220.5,1.00,151.45,10.11,4.00
+Hibernating / Low-Value,22570,24.18,1640877.65,10.64,396.2,1.00,72.70,5.19,4.20
+Recent Standard (One-Time),21728,23.27,1583931.84,10.27,90.3,1.00,72.90,6.26,4.25
+VIP Repeat Buyers,2254,2.41,810632.86,5.26,216.5,2.14,359.64,11.58,4.19
+Loyal Repeaters,547,0.59,53554.60,0.35,238.5,2.00,97.91,7.68,4.26
