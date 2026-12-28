@@ -1,4 +1,3 @@
-psycopg2-binary
-pandas
-matplotlib
-seaborn
+streamlit==1.69.0
+pandas==2.2.3
+plotly==7.2.0
