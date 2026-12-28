@@ -178,6 +178,11 @@ python src/plot_charts.py
 python src/build_readme.py
 python -m unittest discover -s tests -v
 ```
+
+## Live Interactive Dashboard
+
+- **Streamlit Companion App:** [Launch Olist Executive Dashboard](https://olist-sql-analytics-vwoncvcoz6wjlj7ty9krob.streamlit.app/) *(interactive `PostgreSQL -> CSV.gz -> Streamlit + Plotly` mirror of the Power BI report below ? 96,478 orders, R$ 13.22M GMV, live Month / State / Payment Type filters, and state SLA CSV export)*
+
 ## Executive Power BI Dashboard
 
 An interactive, single-page **16:9 Power BI executive dashboard** built directly over the PostgreSQL `mart` layer (`mart.order_summary` and `mart.funnel_channel_performance`), designed around a three-color semantic hierarchy: **Deep Navy (`#0F172A`)** for structure, **Growth Teal (`#0F766E`)** for healthy revenue/on-time performance, and **Risk Coral (`#DC2626`)** for SLA breaches.
