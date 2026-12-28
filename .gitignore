@@ -6,3 +6,5 @@ data/raw/*.zip
 .env
 .DS_Store
 Thumbs.db
+
+data/bi/*.csv
