@@ -178,3 +178,34 @@ python src/plot_charts.py
 python src/build_readme.py
 python -m unittest discover -s tests -v
 ```
+## Executive Power BI Dashboard
+
+An interactive, single-page **16:9 Power BI executive dashboard** built directly over the PostgreSQL `mart` layer (`mart.order_summary` and `mart.funnel_channel_performance`), designed around a three-color semantic hierarchy: **Deep Navy (`#0F172A`)** for structure, **Growth Teal (`#0F766E`)** for healthy revenue/on-time performance, and **Risk Coral (`#DC2626`)** for SLA breaches.
+
+### Unfiltered Executive Overview
+![Olist Executive Dashboard — Overview](dashboard/executive_overview.png)
+
+### Interactive SLA Drill-Down (`STATE = MA`)
+Filtering to **Maranhão (`MA`)** dynamically recalculates KPI cards and Charts 1–3 to highlight elevated regional late-delivery rates, while keeping the seller funnel channel chart as a full-period rollup.
+![Olist Executive Dashboard — State Filtered to MA](dashboard/state_filtered_view.png)
+
+### Verified Executive KPIs
+| KPI | Unfiltered Value | Notes |
+| :--- | :---: | :--- |
+| **Delivered Orders** | `96,478` | Distinct delivered orders (`is_delivered = TRUE`) |
+| **Delivered GMV (BRL)** | `R$ 13.22M` | `13,221,498` BRL product GMV (auto-formats to exact BRL below 1M when filtered) |
+| **AOV (BRL)** | `159.83` | `order_items_total_brl / Delivered Orders` |
+| **Late Delivery %** | `6.77%` | Share of SLA-tracked delivered orders arriving past estimated date |
+| **Avg Review (SLA-Tracked)** | `4.16` | Direct row-level DAX `AVERAGE()` over SLA-tracked delivered orders with reviews (out of 5) |
+
+### Key Analytical Takeaways Surfaced by the Dashboard
+- **Peak vs. SLA Stress:** Monthly delivered GMV peaks in **Nov 2017 (`R$ 987,765` · `7,289` orders)**, while cross-filtering **March 2018** surfaces a clear logistics stress window (`7,003` orders, `R$ 953,356` GMV, **`18.96%` late**, **`3.81`** average review).
+- **10× Jump in 1-Star Reviews on Severe Delays:** Early deliveries (`>3 days early`) record just **`6.5%`** 1-star reviews (`Early 1–3d`: `7.9%`, `On Time`: `8.5%`), climbing sharply to **`25.1%`** (`Late 1–3d`), **`58.6%`** (`Late 4–7d`), **`70.6%`** (`Late 8–14d`), and **`69.0%`** (`Late 15+ days`, **`1.72/5`** average review).
+- **Geographic Concentration & Corridor Risk:** The top 3 states (**`SP`: `R$ 5.07M`**, **`RJ`: `R$ 1.76M`**, **`MG`: `R$ 1.55M`**) capture **`63.4%`** of delivered GMV, with **`SP`** leading (`38.3%` share, **`4.5%`** late) while **`RS`** (`R$ 0.73M`) and **`PR`** (`R$ 0.67M`) follow.
+- **Seller Funnel Attribution:** Among channels with `100+` MQLs, **`organic_search`** leads attributed channels at **`R$ 204.5K`** GMV (`2,296` MQLs), followed by **`paid_search`** (`R$ 151.4K`) and **`social`** (`R$ 43.4K`). Unattributed **`unknown`** leads (`R$ 210.9K`) are styled in muted gray so they are never mistaken for a spendable marketing channel.
+
+### Dashboard Architecture & Assets
+- [`dashboard/olist_executive_dashboard.pbix`](dashboard/olist_executive_dashboard.pbix) — Complete interactive Power BI workbook (3 header slicers: `MONTH`, `STATE`, `PAYMENT TYPE`)
+- [`dashboard/dax_measures.md`](dashboard/dax_measures.md) — Full DAX measure definitions (including dynamic `FORMAT()` display label measures)
+- [`dashboard/olist_theme.json`](dashboard/olist_theme.json) — Custom JSON color & typography theme
+- `src/export_marts_for_bi.py` — Reproducible export script bridging PostgreSQL `mart.*` tables to Power BI (raw CSV exports excluded via `.gitignore`)
